@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List</title>
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+
+.container {
+    width: 360px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.counter {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0072ff;
+}
+
+ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    animation: aparecer 0.3s ease;
+}
+
+li span {
+    flex: 1;
+    cursor: pointer;
+}
+
+li span:hover {
+    opacity: 0.7;
+}
+
+.excluir {
+    background: transparent;
+    border: none;
+    color: #ff4d4d;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.concluida {
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+@keyframes aparecer {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚀 Minhas Tarefas</h1>
+    <div class="counter" id="contador">0 tarefas</div>
+
+    <div class="input-group">
+        <input type="text" id="tarefaInput" placeholder="Nova tarefa...">
+        <button onclick="adicionarTarefa()">+</button>
+    </div>
+
+    <ul id="listaTarefas"></ul>
+</div>
+
+<script>
+function atualizarContador() {
+    const total = document.querySelectorAll("#listaTarefas li").length;
+    document.getElementById("contador").textContent = total + " tarefa(s)";
+}
+
+function adicionarTarefa() {
+    const input = document.getElementById("tarefaInput");
+    const texto = input.value.trim();
+
+    if (texto === "") return;
+
+    const li = document.createElement("li");
+
+    const span = document.createElement("span");
+    span.textContent = texto;
+
+    // concluir tarefa
+    span.onclick = () => {
+        span.classList.toggle("concluida");
+    };
+
+    // botão excluir
+    const btnExcluir = document.createElement("button");
+    btnExcluir.textContent = "🗑️";
+    btnExcluir.classList.add("excluir");
+
+    btnExcluir.onclick = () => {
+        li.remove();
+        atualizarContador();
+    };
+
+    li.appendChild(span);
+    li.appendChild(btnExcluir);
+
+    document.getElementById("listaTarefas").appendChild(li);
+
+    input.value = "";
+    atualizarContador();
+}
+</script>
+</body>
+</html>
